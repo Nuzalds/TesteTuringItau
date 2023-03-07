@@ -1,0 +1,18 @@
+.bloco {
+    left: 25%;
+    width: 50%;
+    background: cornflowerblue;
+}
+
+.header {
+    margin-top: 0px;
+    background: aliceblue;
+}
+
+.body {
+    background: ghostwhite;
+}
+
+.formulario {
+    background: aliceblue;
+}

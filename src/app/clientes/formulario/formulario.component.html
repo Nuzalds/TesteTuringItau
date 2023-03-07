@@ -1,0 +1,121 @@
+<div class="row bloco">
+  <div class="col s12 m6">
+    <div class="card fieldset">
+      <h5 class="card-header header">Bem-vindo(a)!</h5>
+      <div class="card-body body">
+        <h5 class="card-title">Acesse sua conta</h5>
+        <p class="card-text">Para acessar sua conta insira seu nome, o número da conta e a senha. </p>
+
+
+        <div class="card">
+
+          <div class="card-body formulario">
+
+            <form [formGroup]="formularioDeUsuario" (ngSubmit)="enviarDados()">
+              <div class="input-group mb-3">
+                <label for="nome">Nome: </label>
+                <input class="form-control" type="text" placeholder="Digite seu nome" formControlName="nome">
+              </div>
+
+              <div>
+                <label for="conta">Conta </label>
+                <input type="number" formControlName="conta" placeholder="Digite sua conta" mask="00000-0"
+                  keyboardType="numeric" maxlength="6" minlength="6" required
+                  oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+              </div>
+
+              <div>
+                <label for="senha">Senha: </label>
+                <input type="password" minlength="8" maxlength="8" placeholder="Digite sua senha"
+                  (keyup)="validarSenha(formularioDeTransferencia.value.senha)" formControlName="senha">
+              </div>
+
+              <div *ngIf="formularioDeUsuario.valid">
+                <p>Conta autenticada com sucesso!!!</p>
+              </div>
+
+              <br>
+            </form>
+
+            <form [formGroup]="formularioDeTransferencia" (ngSubmit)="enviarDados()">
+
+              <div *ngIf="formularioDeUsuario.valid">
+
+                <div>
+                  <label for="contaTransferencia">Conta de transferencia</label>
+                  <input type="number" formControlName="contaTransferencia"
+                    placeholder="Digite sua conta para onde quer transferir" mask="00000-0" keyboardType="numeric"
+                    maxlength="6" minlength="6" required
+                    oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);">
+                </div>
+                <div *ngIf="formularioDeUsuario.value.conta === formularioDeTransferencia.value.contaTransferencia">
+                  <p>Conta invalida favor digitar uma conta diferente da que esta logado</p>
+                </div>
+
+                <div class="form-group">
+                  <label>Tipo de transferencia</label>
+
+                  <p>
+                    <label>
+                      <input type="radio" name="tipoTransferencia" id="PIX" formControlName="tipoTransferencia"
+                        [value]="1" />
+                      <span>PIX</span>
+                    </label>
+                  </p>
+                  <p>
+                    <label>
+                      <input type="radio" name="tipoTransferencia" id="TED" formControlName="tipoTransferencia"
+                        [value]="2" />
+                      <span>TED</span>
+                    </label>
+                  </p>
+                  <p>
+                    <label>
+                      <input type="radio" name="tipoTransferencia" id="DOC" formControlName="tipoTransferencia"
+                        [value]="3" />
+                      <span>DOC</span>
+                    </label>
+                  </p>
+
+
+                </div>
+
+                <div *ngIf="formularioDeTransferencia.value.tipoTransferencia === 1">
+                  <label for="valor">Valor de transferencia PIX</label>
+                  <input type="number" formControlName="valor" placeholder="Digite o valor que quer transferir">
+                  <p *ngIf="formularioDeTransferencia.value.valor > 5000">Valor superior que o permitido para pix, favor
+                    colocar um valor menor ou trocar o tipo de transferencia</p>
+                </div>
+
+                <div *ngIf="formularioDeTransferencia.value.tipoTransferencia === 2">
+                  <label for="valor">Valor de transferencia TED</label>
+                  <input type="number" formControlName="valor" placeholder="Digite o valor que quer transferir">
+                  <p *ngIf="!isTransferValidTed()">Valor superior que o permitido para Ted, favor colocar um valor menor
+                    ou trocar o tipo de transferencia</p>
+                </div>
+
+                <div *ngIf="formularioDeTransferencia.value.tipoTransferencia === 3">
+                  <label for="valor">Valor de transferencia DOC</label>
+                  <input type="number" formControlName="valor" placeholder="Digite o valor que quer transferir">
+                  <p *ngIf="formularioDeTransferencia.value.valor < 10000">Valor inferior que o permitido para DOC,
+                    favor colocar um valor maior ou trocar o tipo de transferencia</p>
+                </div>
+
+              </div>
+
+
+              <div>
+                <button class="waves-effect waves-light btn" [disabled]="!formularioDeTransferencia.valid">Enviar
+                  dados</button>
+              </div>
+
+            </form>
+
+
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
