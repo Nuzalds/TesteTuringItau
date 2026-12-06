@@ -48,3 +48,13 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 
 ## Further help
 
+
+## Como testar
+
+- **Nome:** de 3 a 100 caracteres (obrigatório).
+- **Conta:** exatamente 6 números (obrigatória).
+- **Senha:** obrigatória, até 8 caracteres (qualquer senha é aceita).
+- **Conta de transferência:** 6 números, obrigatória, e tem que ser diferente da conta de login.
+- **PIX:** até R$ 5.000 • **TED:** de R$ 5.000 a R$ 10.000 • **DOC:** a partir de R$ 10.000.
+
+**Exemplo que funciona:** Nome Vanuza • Conta 123456 • Senha senha123 • Conta de transferência 654321 • PIX R$ 1.000.
