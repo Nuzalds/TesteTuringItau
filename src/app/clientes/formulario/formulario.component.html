@@ -106,14 +106,16 @@
                 <div *ngIf="formularioDeTransferencia.value.tipoTransferencia === 2">
                   <label for="valor">Valor de transferencia TED</label>
                   <input type="number" formControlName="valor" placeholder="Digite o valor que quer transferir">
-                  <p *ngIf="!isTransferValidTed()">Valor superior que o permitido para Ted, favor colocar um valor menor
+                  <p *ngIf="formularioDeTransferencia.value.valor > 0 && formularioDeTransferencia.value.valor < 5000">Valor inferior ao permitido para TED, favor colocar um valor maior
+                    ou trocar o tipo de transferencia</p>
+                  <p *ngIf="formularioDeTransferencia.value.valor > 10000">Valor superior ao permitido para TED, favor colocar um valor menor
                     ou trocar o tipo de transferencia</p>
                 </div>
 
                 <div *ngIf="formularioDeTransferencia.value.tipoTransferencia === 3">
                   <label for="valor">Valor de transferencia DOC</label>
                   <input type="number" formControlName="valor" placeholder="Digite o valor que quer transferir">
-                  <p *ngIf="formularioDeTransferencia.value.valor < 10000">Valor inferior que o permitido para DOC,
+                  <p *ngIf="formularioDeTransferencia.value.valor > 0 && formularioDeTransferencia.value.valor < 10000">Valor inferior que o permitido para DOC,
                     favor colocar um valor maior ou trocar o tipo de transferencia</p>
                 </div>
 
