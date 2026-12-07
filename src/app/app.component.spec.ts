@@ -30,10 +30,11 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('Vanuza');
   });
 
-  it('should render title', () => {
+  it('should render the formulario', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('Vanuza app is running!');
+    expect(compiled.querySelector('app-formulario')).toBeTruthy();
+    expect(compiled.textContent).toContain('Acesse sua conta');
   });
 });
